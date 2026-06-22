@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>YOURWAY Studio - Contact</title>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#44474a",
+                        "on-primary-fixed": "#1a1c1e",
+                        "inverse-on-surface": "#f1f1f1",
+                        "surface": "#f9f9f9",
+                        "on-secondary-container": "#745c00",
+                        "surface-bright": "#f9f9f9",
+                        "inverse-surface": "#2f3131",
+                        "tertiary-container": "#091d2e",
+                        "surface-container": "#eeeeee",
+                        "on-tertiary-container": "#73869a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#091d2e",
+                        "surface-container-highest": "#e2e2e2",
+                        "error": "#ba1a1a",
+                        "tertiary": "#000001",
+                        "surface-tint": "#5d5e61",
+                        "on-secondary-fixed-variant": "#574500",
+                        "secondary-container": "#fed65b",
+                        "on-background": "#1a1c1c",
+                        "on-surface": "#1a1c1c",
+                        "outline": "#75777a",
+                        "inverse-primary": "#c6c6c9",
+                        "on-secondary-fixed": "#241a00",
+                        "background": "#f9f9f9",
+                        "secondary-fixed-dim": "#e9c349",
+                        "outline-variant": "#c5c6ca",
+                        "primary": "#000101",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#dadada",
+                        "primary-fixed": "#e2e2e5",
+                        "on-error-container": "#93000a",
+                        "secondary": "#735c00",
+                        "on-tertiary-fixed-variant": "#36485b",
+                        "on-primary-container": "#838486",
+                        "tertiary-fixed-dim": "#b5c8df",
+                        "tertiary-fixed": "#d1e4fb",
+                        "surface-container-high": "#e8e8e8",
+                        "primary-fixed-dim": "#c6c6c9",
+                        "on-primary-fixed-variant": "#454749",
+                        "primary-container": "#1a1c1e",
+                        "surface-container-low": "#f3f3f3",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffe088",
+                        "surface-variant": "#e2e2e2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "stack-unit": "8px",
+                        "container-max": "1280px",
+                        "gutter": "32px",
+                        "margin-mobile": "24px",
+                        "over-spacing": "128px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "headline-xl": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "headline-xl": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Playfair+Display:wght@600;700&display=swap');
+        
+        body {
+            background-color: #f9f9f9;
+            color: #1a1c1c;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .ambient-shadow {
+            box-shadow: 0 24px 64px -12px rgba(0, 0, 0, 0.04);
+        }
+        
+        .ambient-shadow-hover:hover {
+            box-shadow: 0 32px 80px -12px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-border {
+            border: 1px solid #e2e2e2;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-border:hover {
+            border-color: transparent;
+        }
+
+        /* Minimalist Input styling per DESIGN.md: 
+           bottom border default, full border on focus */
+        .minimalist-input {
+            border: none;
+            border-bottom: 1px solid #c5c6ca;
+            background: transparent;
+            border-radius: 0;
+            padding: 12px 4px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .minimalist-input:focus {
+            outline: none;
+            border: 1px solid #1a1c1c;
+            box-shadow: none;
+        }
+
+        .dark .minimalist-input {
+            border-bottom-color: #75777a;
+            color: #f1f1f1;
+        }
+
+        .dark .minimalist-input:focus {
+            border: 1px solid #f1f1f1;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+    </style>
+</head>
+<body class="font-body-md text-on-surface dark:text-inverse-on-surface pt-24 min-h-screen flex flex-col relative bg-background dark:bg-black">
+
+<!-- TopNavBar Component -->
+<nav class="fixed top-0 w-full z-50 bg-surface/85 dark:bg-black/85 backdrop-blur-md shadow-sm transition-all duration-300 ease-in-out border-b border-surface-variant dark:border-outline-variant">
+    <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+        <a href="index.html" class="font-headline-md text-headline-md tracking-tighter text-primary dark:text-inverse-on-surface hover:opacity-80 transition-opacity">
+            YOURWAY
+        </a>
+        <div class="hidden md:flex space-x-8">
+            <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant hover:text-primary dark:hover:text-inverse-on-surface transition-colors hover:opacity-80 duration-300" href="work.html">Portfolio</a>
+            <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant hover:text-primary dark:hover:text-inverse-on-surface transition-colors hover:opacity-80 duration-300" href="process.html">Process</a>
+            <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant hover:text-primary dark:hover:text-inverse-on-surface transition-colors hover:opacity-80 duration-300" href="about.html">About</a>
+            <a class="font-label-caps text-label-caps text-primary dark:text-inverse-on-surface border-b border-primary dark:border-inverse-on-surface pb-1" href="contact.html">Contact</a>
+        </div>
+        <div class="hidden md:flex items-center space-x-4">
+            <!-- Theme Toggle Button -->
+            <button id="theme-toggle-btn" class="text-primary dark:text-inverse-on-surface hover:text-secondary focus:outline-none p-2 rounded-full transition-colors flex items-center justify-center">
+                <span class="material-symbols-outlined text-2xl" id="theme-icon">dark_mode</span>
+            </button>
+            <a href="contact.html" class="font-label-caps text-label-caps bg-primary text-on-primary dark:bg-surface-container-lowest dark:text-primary border border-transparent dark:border-outline-variant px-6 py-3 rounded hover:opacity-95 transition-colors text-center">
+                Hire Me
+            </a>
+        </div>
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" class="md:hidden text-primary dark:text-inverse-on-surface focus:outline-none">
+            <span class="material-symbols-outlined text-3xl">menu</span>
+        </button>
+    </div>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav" class="hidden md:hidden bg-surface dark:bg-black border-t border-surface-variant dark:border-outline-variant px-margin-mobile py-6 flex flex-col space-y-4">
+        <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant py-2 border-b border-surface-variant/40 dark:border-outline-variant/40" href="work.html">Portfolio</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant py-2 border-b border-surface-variant/40 dark:border-outline-variant/40" href="process.html">Process</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant py-2 border-b border-surface-variant/40 dark:border-outline-variant/40" href="about.html">About</a>
+        <a class="font-label-caps text-label-caps text-primary dark:text-inverse-on-surface py-2 border-b border-surface-variant/40 dark:border-outline-variant/40" href="contact.html">Contact</a>
+        <div class="flex items-center justify-between py-2 border-b border-surface-variant/40 dark:border-outline-variant/40">
+            <span class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant">Toggle Theme</span>
+            <button id="theme-toggle-btn-mobile" class="text-primary dark:text-inverse-on-surface hover:text-secondary focus:outline-none p-2 rounded-full transition-colors flex items-center justify-center">
+                <span class="material-symbols-outlined text-2xl" id="theme-icon-mobile">dark_mode</span>
+            </button>
+        </div>
+        <a href="contact.html" class="font-label-caps text-label-caps bg-primary text-on-primary dark:bg-surface-container-lowest dark:text-primary py-3 rounded text-center block">Hire Me</a>
+    </div>
+</nav>
+
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-over-spacing">
+    <div class="flex flex-col lg:flex-row gap-16 items-start">
+        
+        <!-- Left Column: Inquiry Coordinates -->
+        <div class="w-full lg:w-2/5 animate-fade-in-up stagger-1 space-y-12">
+            <div>
+                <span class="font-label-caps text-label-caps text-secondary tracking-widest uppercase mb-4 block">GET IN TOUCH</span>
+                <h1 class="font-headline-xl text-headline-xl text-5xl md:text-6xl leading-tight mb-8">Let's craft your project.</h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+                    Have an upcoming website development project, mobile app layout, or need custom identity direction? Fill out the portal form or drop a line directly.
+                </p>
+            </div>
+            
+            <div class="space-y-6 pt-6 border-t border-surface-variant/50 dark:border-outline-variant/20">
+                <div>
+                    <span class="font-label-caps text-[10px] text-on-surface-variant dark:text-on-primary-fixed-variant block uppercase tracking-widest mb-1">GENERAL ENQUIRIES</span>
+                    <a href="mailto:inquire@yourway.studio" class="font-body-md text-primary dark:text-inverse-on-surface hover:text-secondary dark:hover:text-secondary underline font-semibold transition-colors">inquire@yourway.studio</a>
+                </div>
+                <div>
+                    <span class="font-label-caps text-[10px] text-on-surface-variant dark:text-on-primary-fixed-variant block uppercase tracking-widest mb-1">CALL US DIRECT</span>
+                    <p class="font-body-md text-primary dark:text-inverse-on-surface font-semibold">+1 (800) 902-1204</p>
+                </div>
+                <div>
+                    <span class="font-label-caps text-[10px] text-on-surface-variant dark:text-on-primary-fixed-variant block uppercase tracking-widest mb-1">STUDIO LOCATION</span>
+                    <p class="font-body-md text-on-surface-variant">India</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Minimalist Contact Form -->
+        <div class="w-full lg:w-3/5 animate-fade-in-up stagger-2 bg-surface-container/30 dark:bg-primary-container/20 p-8 md:p-12 rounded-lg border border-surface-variant dark:border-outline-variant/30">
+            
+            <!-- Success Message Slide-in (Hidden by default) -->
+            <div id="success-banner" class="hidden bg-[#fed65b] border-l-4 border-[#735c00] text-[#241a00] p-6 mb-8 rounded shadow transition-all duration-500 transform translate-y-2 opacity-0">
+                <div class="flex items-start space-x-3">
+                    <span class="material-symbols-outlined text-3xl font-bold">check_circle</span>
+                    <div>
+                        <h4 class="font-body-md font-semibold text-lg">Transmission Successful</h4>
+                        <p class="text-sm mt-1">Thank you. Your project request has been logged. Our studio coordinator will contact you within 24 business hours.</p>
+                    </div>
+                </div>
+            </div>
+
+            <form id="contact-form" novalidate class="space-y-8">
+                <!-- Name Field -->
+                <div class="flex flex-col">
+                    <label for="name" class="font-label-caps text-label-caps text-primary dark:text-inverse-on-surface uppercase font-bold tracking-widest mb-2">Name</label>
+                    <input type="text" id="name" name="name" class="minimalist-input font-body-md" placeholder="Enter your full name"/>
+                    <span id="name-error" class="text-error text-xs font-semibold mt-2 hidden"></span>
+                </div>
+
+                <!-- Email Field -->
+                <div class="flex flex-col">
+                    <label for="email" class="font-label-caps text-label-caps text-primary dark:text-inverse-on-surface uppercase font-bold tracking-widest mb-2">Email Address</label>
+                    <input type="email" id="email" name="email" class="minimalist-input font-body-md" placeholder="name@company.com"/>
+                    <span id="email-error" class="text-error text-xs font-semibold mt-2 hidden"></span>
+                </div>
+
+                <!-- Project Type Category Dropdown -->
+                <div class="flex flex-col">
+                    <label for="project-type" class="font-label-caps text-label-caps text-primary dark:text-inverse-on-surface uppercase font-bold tracking-widest mb-2">Inquiry Category</label>
+                    <select id="project-type" name="project-type" class="minimalist-input font-body-md bg-transparent dark:bg-black cursor-pointer text-on-surface dark:text-inverse-on-surface">
+                        <option value="" disabled selected class="dark:bg-black">Select service requirement...</option>
+                        <option value="web" class="dark:bg-black">Web Application Design & Dev</option>
+                        <option value="app" class="dark:bg-black">Mobile Application Interface</option>
+                        <option value="visuals" class="dark:bg-black">Brand Identity & Curation</option>
+                        <option value="consult" class="dark:bg-black">AI Systems Integration Consultation</option>
+                    </select>
+                    <span id="project-type-error" class="text-error text-xs font-semibold mt-2 hidden"></span>
+                </div>
+
+                <!-- Message Field -->
+                <div class="flex flex-col">
+                    <label for="message" class="font-label-caps text-label-caps text-primary dark:text-inverse-on-surface uppercase font-bold tracking-widest mb-2">Brief Narrative</label>
+                    <textarea id="message" name="message" rows="4" class="minimalist-input font-body-md resize-none" placeholder="Briefly describe your objectives and goals..."></textarea>
+                    <span id="message-error" class="text-error text-xs font-semibold mt-2 hidden"></span>
+                </div>
+
+                <!-- CTA Button -->
+                <button type="submit" class="w-full bg-primary text-on-primary dark:bg-surface-container-lowest dark:text-primary border border-transparent dark:border-outline-variant font-label-caps text-label-caps py-4 px-8 rounded hover:opacity-95 transition-all duration-300 shadow-md font-bold uppercase tracking-widest">
+                    Submit Inquiry
+                </button>
+            </form>
+        </div>
+
+    </div>
+</main>
+
+<!-- Footer Component -->
+<footer class="w-full mt-stack-unit border-t border-surface-variant dark:border-outline-variant bg-surface/85 dark:bg-surface-dim/85 backdrop-blur-md">
+    <div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop py-margin-mobile md:py-8 max-w-container-max mx-auto">
+        <div class="font-headline-md text-headline-md text-primary dark:text-inverse-on-surface mb-6 md:mb-0">YOURWAY</div>
+        <div class="flex flex-wrap justify-center gap-6 mb-6 md:mb-0">
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">LinkedIn</a>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Instagram</a>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Behance</a>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Dribbble</a>
+        </div>
+        <div class="font-body-md text-body-md text-on-surface-variant dark:text-on-primary-fixed-variant">
+            © 2026 YOURWAY Studio. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle logic
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+
+    menuBtn.addEventListener('click', () => {
+        mobileNav.classList.toggle('hidden');
+        const icon = menuBtn.querySelector('span');
+        icon.textContent = mobileNav.classList.contains('hidden') ? 'menu' : 'close';
+    });
+
+    // Form validation logic
+    const form = document.getElementById('contact-form');
+    const successBanner = document.getElementById('success-banner');
+
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const typeInput = document.getElementById('project-type');
+    const msgInput = document.getElementById('message');
+
+    const nameError = document.getElementById('name-error');
+    const emailError = document.getElementById('email-error');
+    const typeError = document.getElementById('project-type-error');
+    const msgError = document.getElementById('message-error');
+
+    function validateEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+    }
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        let isValid = true;
+
+        // Name check
+        if (nameInput.value.trim() === '') {
+            nameError.textContent = 'Please enter your name.';
+            nameError.classList.remove('hidden');
+            nameInput.classList.add('border-error');
+            isValid = false;
+        } else {
+            nameError.classList.add('hidden');
+            nameInput.classList.remove('border-error');
+        }
+
+        // Email check
+        if (emailInput.value.trim() === '') {
+            emailError.textContent = 'Please enter your email address.';
+            emailError.classList.remove('hidden');
+            emailInput.classList.add('border-error');
+            isValid = false;
+        } else if (!validateEmail(emailInput.value.trim())) {
+            emailError.textContent = 'Please enter a valid email address.';
+            emailError.classList.remove('hidden');
+            emailInput.classList.add('border-error');
+            isValid = false;
+        } else {
+            emailError.classList.add('hidden');
+            emailInput.classList.remove('border-error');
+        }
+
+        // Dropdown check
+        if (typeInput.value === '') {
+            typeError.textContent = 'Please select a service requirement.';
+            typeError.classList.remove('hidden');
+            typeInput.classList.add('border-error');
+            isValid = false;
+        } else {
+            typeError.classList.add('hidden');
+            typeInput.classList.remove('border-error');
+        }
+
+        // Message check
+        if (msgInput.value.trim() === '') {
+            msgError.textContent = 'Please provide a brief narrative of your project goals.';
+            msgError.classList.remove('hidden');
+            msgInput.classList.add('border-error');
+            isValid = false;
+        } else if (msgInput.value.trim().length < 15) {
+            msgError.textContent = 'Narrative is too short. Please provide at least 15 characters.';
+            msgError.classList.remove('hidden');
+            msgInput.classList.add('border-error');
+            isValid = false;
+        } else {
+            msgError.classList.add('hidden');
+            msgInput.classList.remove('border-error');
+        }
+
+        if (isValid) {
+            // Form is valid! Show success state
+            successBanner.classList.remove('hidden');
+            
+            // Slide/Fade animation in
+            setTimeout(() => {
+                successBanner.classList.remove('translate-y-2', 'opacity-0');
+                successBanner.classList.add('translate-y-0', 'opacity-100');
+            }, 50);
+
+            // Clear inputs
+            form.reset();
+            
+            // Scroll to the top of the form area
+            successBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    });
+
+    // Remove errors dynamically on input
+    nameInput.addEventListener('input', () => {
+        if (nameInput.value.trim() !== '') {
+            nameError.classList.add('hidden');
+            nameInput.classList.remove('border-error');
+        }
+    });
+
+    emailInput.addEventListener('input', () => {
+        if (emailInput.value.trim() !== '' && validateEmail(emailInput.value.trim())) {
+            emailError.classList.add('hidden');
+            emailInput.classList.remove('border-error');
+        }
+    });
+
+    typeInput.addEventListener('change', () => {
+        if (typeInput.value !== '') {
+            typeError.classList.add('hidden');
+            typeInput.classList.remove('border-error');
+        }
+    });
+
+    msgInput.addEventListener('input', () => {
+        if (msgInput.value.trim().length >= 15) {
+            msgError.classList.add('hidden');
+            msgInput.classList.remove('border-error');
+        }
+    });
+
+    // Theme Toggle Logic
+    function applyTheme() {
+        const themeIcon = document.getElementById('theme-icon');
+        const themeIconMobile = document.getElementById('theme-icon-mobile');
+        const isDark = document.documentElement.classList.contains('dark');
+        
+        if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        if (themeIconMobile) themeIconMobile.textContent = isDark ? 'light_mode' : 'dark_mode';
+    }
+
+    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+    } else {
+        document.documentElement.classList.remove('dark');
+    }
+    applyTheme();
+
+    const toggleBtn = document.getElementById('theme-toggle-btn');
+    const toggleBtnMobile = document.getElementById('theme-toggle-btn-mobile');
+
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            applyTheme();
+        });
+    }
+    if (toggleBtnMobile) {
+        toggleBtnMobile.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            applyTheme();
+        });
+    }
+</script>
+</body>
+</html>

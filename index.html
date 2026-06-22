@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>YOURWAY Studio - Home</title>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#44474a",
+                        "on-primary-fixed": "#1a1c1e",
+                        "inverse-on-surface": "#f1f1f1",
+                        "surface": "#f9f9f9",
+                        "on-secondary-container": "#745c00",
+                        "surface-bright": "#f9f9f9",
+                        "inverse-surface": "#2f3131",
+                        "tertiary-container": "#091d2e",
+                        "surface-container": "#eeeeee",
+                        "on-tertiary-container": "#73869a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#091d2e",
+                        "surface-container-highest": "#e2e2e2",
+                        "error": "#ba1a1a",
+                        "tertiary": "#000001",
+                        "surface-tint": "#5d5e61",
+                        "on-secondary-fixed-variant": "#574500",
+                        "secondary-container": "#fed65b",
+                        "on-background": "#1a1c1c",
+                        "on-surface": "#1a1c1c",
+                        "outline": "#75777a",
+                        "inverse-primary": "#c6c6c9",
+                        "on-secondary-fixed": "#241a00",
+                        "background": "#f9f9f9",
+                        "secondary-fixed-dim": "#e9c349",
+                        "outline-variant": "#c5c6ca",
+                        "primary": "#000101",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#dadada",
+                        "primary-fixed": "#e2e2e5",
+                        "on-error-container": "#93000a",
+                        "secondary": "#735c00",
+                        "on-tertiary-fixed-variant": "#36485b",
+                        "on-primary-container": "#838486",
+                        "tertiary-fixed-dim": "#b5c8df",
+                        "tertiary-fixed": "#d1e4fb",
+                        "surface-container-high": "#e8e8e8",
+                        "primary-fixed-dim": "#c6c6c9",
+                        "on-primary-fixed-variant": "#454749",
+                        "primary-container": "#1a1c1e",
+                        "surface-container-low": "#f3f3f3",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffe088",
+                        "surface-variant": "#e2e2e2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "stack-unit": "8px",
+                        "container-max": "1280px",
+                        "gutter": "32px",
+                        "margin-mobile": "24px",
+                        "over-spacing": "128px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "headline-xl": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "headline-xl": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Playfair+Display:wght@600;700&display=swap');
+        
+        body {
+            background-color: #f9f9f9;
+            color: #1a1c1c;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .ambient-shadow {
+            box-shadow: 0 24px 64px -12px rgba(0, 0, 0, 0.04);
+        }
+        
+        .ambient-shadow-hover:hover {
+            box-shadow: 0 32px 80px -12px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-border {
+            border: 1px solid #e2e2e2;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-border:hover {
+            border-color: transparent;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+    </style>
+</head>
+<body class="font-body-md text-on-surface dark:text-inverse-on-surface pt-24 min-h-screen flex flex-col relative bg-background dark:bg-black">
+
+<!-- TopNavBar Component -->
+<nav class="fixed top-0 w-full z-50 bg-surface/85 dark:bg-black/85 backdrop-blur-md shadow-sm transition-all duration-300 ease-in-out border-b border-surface-variant dark:border-outline-variant">
+    <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+        <a href="index.html" class="font-headline-md text-headline-md tracking-tighter text-primary dark:text-inverse-on-surface hover:opacity-80 transition-opacity">
+            YOURWAY
+        </a>
+        <div class="hidden md:flex space-x-8">
+            <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant hover:text-primary dark:hover:text-inverse-on-surface transition-colors hover:opacity-80 duration-300" href="work.html">Portfolio</a>
+            <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant hover:text-primary dark:hover:text-inverse-on-surface transition-colors hover:opacity-80 duration-300" href="process.html">Process</a>
+            <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant hover:text-primary dark:hover:text-inverse-on-surface transition-colors hover:opacity-80 duration-300" href="about.html">About</a>
+            <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant hover:text-primary dark:hover:text-inverse-on-surface transition-colors hover:opacity-80 duration-300" href="contact.html">Contact</a>
+        </div>
+        <div class="hidden md:flex items-center space-x-4">
+            <!-- Theme Toggle Button -->
+            <button id="theme-toggle-btn" class="text-primary dark:text-inverse-on-surface hover:text-secondary focus:outline-none p-2 rounded-full transition-colors flex items-center justify-center">
+                <span class="material-symbols-outlined text-2xl" id="theme-icon">dark_mode</span>
+            </button>
+            <a href="contact.html" class="font-label-caps text-label-caps bg-primary text-on-primary dark:bg-surface-container-lowest dark:text-primary border border-transparent dark:border-outline-variant px-6 py-3 rounded hover:opacity-95 transition-colors text-center">
+                Hire Me
+            </a>
+        </div>
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" class="md:hidden text-primary dark:text-inverse-on-surface focus:outline-none">
+            <span class="material-symbols-outlined text-3xl">menu</span>
+        </button>
+    </div>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav" class="hidden md:hidden bg-surface dark:bg-black border-t border-surface-variant dark:border-outline-variant px-margin-mobile py-6 flex flex-col space-y-4">
+        <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant py-2 border-b border-surface-variant/40 dark:border-outline-variant/40" href="work.html">Portfolio</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant py-2 border-b border-surface-variant/40 dark:border-outline-variant/40" href="process.html">Process</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant py-2 border-b border-surface-variant/40 dark:border-outline-variant/40" href="about.html">About</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant py-2 border-b border-surface-variant/40 dark:border-outline-variant/40" href="contact.html">Contact</a>
+        <div class="flex items-center justify-between py-2 border-b border-surface-variant/40 dark:border-outline-variant/40">
+            <span class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant">Toggle Theme</span>
+            <button id="theme-toggle-btn-mobile" class="text-primary dark:text-inverse-on-surface hover:text-secondary focus:outline-none p-2 rounded-full transition-colors flex items-center justify-center">
+                <span class="material-symbols-outlined text-2xl" id="theme-icon-mobile">dark_mode</span>
+            </button>
+        </div>
+        <a href="contact.html" class="font-label-caps text-label-caps bg-primary text-on-primary dark:bg-surface-container-lowest dark:text-primary py-3 rounded text-center block">Hire Me</a>
+    </div>
+</nav>
+
+<!-- Main Hero Section -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+    <!-- Hero Text -->
+    <section class="max-w-4xl mb-24 md:mb-32 animate-fade-in-up stagger-1">
+        <span class="font-label-caps text-label-caps text-secondary tracking-widest uppercase mb-4 block">DESIGN STUDIO & INTELLIGENT SYSTEMS</span>
+        <h1 class="font-headline-xl text-headline-xl md:text-[80px] leading-tight mb-8">
+            Designing clarity. Crafting precision systems.
+        </h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-12">
+            I balance traditional editorial elegance with modern digital intelligence. Creating elite interfaces, immersive visual identities, and interactive software systems that scale.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+            <a href="work.html" class="font-label-caps text-label-caps bg-primary text-on-primary dark:bg-surface-container-lowest dark:text-primary border border-transparent dark:border-outline-variant px-8 py-4 rounded text-center hover:opacity-95 transition-all duration-300 shadow-md">
+                Explore My Works
+            </a>
+            <a href="process.html" class="font-label-caps text-label-caps border border-outline text-primary dark:border-outline-variant dark:text-inverse-on-surface px-8 py-4 rounded text-center hover:bg-surface-container dark:hover:bg-surface-container-high/30 transition-all duration-300">
+                Our Methodology
+            </a>
+        </div>
+    </section>
+
+    <!-- Core Focus / Specialities -->
+    <section class="mb-24 md:mb-32 border-t border-surface-variant/50 pt-16 animate-fade-in-up stagger-2">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div>
+                <span class="font-label-caps text-label-caps text-secondary tracking-widest block mb-2">01 / CONCEPT</span>
+                <h3 class="font-headline-md text-headline-md mb-4 text-2xl">Art Direction</h3>
+                <p class="text-on-surface-variant text-body-md">
+                    Establishing rigorous visual languages, editorial typography grids, and cohesive brand systems designed to leave a premium, long-lasting impression.
+                </p>
+            </div>
+            <div>
+                <span class="font-label-caps text-label-caps text-secondary tracking-widest block mb-2">02 / INTERACTION</span>
+                <h3 class="font-headline-md text-headline-md mb-4 text-2xl">Digital Experience</h3>
+                <p class="text-on-surface-variant text-body-md">
+                    Crafting ultra-responsive web application layouts that prioritize fast loading times, accessibility, micro-animations, and fluid responsive behaviors.
+                </p>
+            </div>
+            <div>
+                <span class="font-label-caps text-label-caps text-secondary tracking-widest block mb-2">03 / PERFORMANCE</span>
+                <h3 class="font-headline-md text-headline-md mb-4 text-2xl">AI-Powered Tech</h3>
+                <p class="text-on-surface-variant text-body-md">
+                    Deploying clean, optimized systems powered by LLMs and machine learning integrations to build next-generation interfaces and workflows.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects Preview -->
+    <section class="mb-16 border-t border-surface-variant/50 pt-16 animate-fade-in-up stagger-3">
+        <div class="flex justify-between items-end mb-12">
+            <div>
+                <span class="font-label-caps text-label-caps text-secondary tracking-widest block mb-2">PORTFOLIO SHORTLIST</span>
+                <h2 class="font-headline-md text-headline-md">Selected Pieces</h2>
+            </div>
+            <a href="work.html" class="hidden sm:flex items-center space-x-2 text-primary dark:text-inverse-on-surface hover:text-secondary dark:hover:text-secondary transition-colors font-label-caps text-label-caps">
+                <span>View Gallery</span>
+                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <!-- Featured Card 1 -->
+            <a href="work.html" class="group block cursor-pointer">
+                <div class="relative overflow-hidden rounded-lg mb-6 bg-surface-container card-border ambient-shadow ambient-shadow-hover transform transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.01]">
+                    <img alt="DarkFlix Platform" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" src="darkflix_mockup.png"/>
+                    <div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500"></div>
+                </div>
+                <div class="flex justify-between items-center mb-2">
+                    <span class="font-label-caps text-label-caps text-on-surface-variant tracking-widest uppercase">Website</span>
+                    <span class="material-symbols-outlined text-outline group-hover:text-primary dark:group-hover:text-inverse-on-surface transition-all duration-300 transform group-hover:translate-x-1 group-hover:-translate-y-1">arrow_outward</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md mb-2 text-2xl leading-tight">DarkFlix</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                    A community link sharing and discovery directory for movies, series, games, and web tools.
+                </p>
+            </a>
+
+            <!-- Featured Card 2 -->
+            <a href="work.html" class="group block cursor-pointer md:mt-12">
+                <div class="relative overflow-hidden rounded-lg mb-6 bg-surface-container card-border ambient-shadow ambient-shadow-hover transform transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.01]">
+                    <img alt="DarkSync Interface" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" src="darksync_mockup.png"/>
+                    <div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500"></div>
+                </div>
+                <div class="flex justify-between items-center mb-2">
+                    <span class="font-label-caps text-label-caps text-on-surface-variant tracking-widest uppercase">Web App</span>
+                    <span class="material-symbols-outlined text-outline group-hover:text-primary dark:group-hover:text-inverse-on-surface transition-all duration-300 transform group-hover:translate-x-1 group-hover:-translate-y-1">arrow_outward</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md mb-2 text-2xl leading-tight">DarkSync</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                    A family task coordination and messaging center with individual PIN-protected profiles.
+                </p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Bottom Call To Action -->
+    <section class="py-24 text-center animate-fade-in-up stagger-4">
+        <h2 class="font-headline-md text-headline-md mb-6 max-w-xl mx-auto">Have a project in mind? Let's build it together.</h2>
+        <a href="contact.html" class="font-label-caps text-label-caps bg-secondary text-on-secondary dark:bg-secondary-container dark:text-on-secondary-fixed hover:bg-secondary-container dark:hover:bg-secondary px-8 py-4 rounded text-center transition-colors inline-block font-semibold shadow-md">
+            Get In Touch
+        </a>
+    </section>
+</main>
+
+<!-- Footer Component -->
+<footer class="w-full mt-auto border-t border-surface-variant dark:border-outline-variant bg-surface/85 dark:bg-surface-dim/85 backdrop-blur-md">
+    <div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop py-margin-mobile md:py-8 max-w-container-max mx-auto">
+        <div class="font-headline-md text-headline-md text-primary dark:text-inverse-on-surface mb-6 md:mb-0">YOURWAY</div>
+        <div class="flex flex-wrap justify-center gap-6 mb-6 md:mb-0">
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">LinkedIn</a>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Instagram</a>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Behance</a>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Dribbble</a>
+        </div>
+        <div class="font-body-md text-body-md text-on-surface-variant dark:text-on-primary-fixed-variant">
+            © 2026 YOURWAY Studio. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle logic
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+
+    menuBtn.addEventListener('click', () => {
+        mobileNav.classList.toggle('hidden');
+        const icon = menuBtn.querySelector('span');
+        icon.textContent = mobileNav.classList.contains('hidden') ? 'menu' : 'close';
+    });
+
+    // Theme Toggle Logic
+    function applyTheme() {
+        const themeIcon = document.getElementById('theme-icon');
+        const themeIconMobile = document.getElementById('theme-icon-mobile');
+        const isDark = document.documentElement.classList.contains('dark');
+        
+        if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        if (themeIconMobile) themeIconMobile.textContent = isDark ? 'light_mode' : 'dark_mode';
+    }
+
+    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+    } else {
+        document.documentElement.classList.remove('dark');
+    }
+    applyTheme();
+
+    const toggleBtn = document.getElementById('theme-toggle-btn');
+    const toggleBtnMobile = document.getElementById('theme-toggle-btn-mobile');
+
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            applyTheme();
+        });
+    }
+    if (toggleBtnMobile) {
+        toggleBtnMobile.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            applyTheme();
+        });
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>YOURWAY Studio - Methodology</title>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#44474a",
+                        "on-primary-fixed": "#1a1c1e",
+                        "inverse-on-surface": "#f1f1f1",
+                        "surface": "#f9f9f9",
+                        "on-secondary-container": "#745c00",
+                        "surface-bright": "#f9f9f9",
+                        "inverse-surface": "#2f3131",
+                        "tertiary-container": "#091d2e",
+                        "surface-container": "#eeeeee",
+                        "on-tertiary-container": "#73869a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#091d2e",
+                        "surface-container-highest": "#e2e2e2",
+                        "error": "#ba1a1a",
+                        "tertiary": "#000001",
+                        "surface-tint": "#5d5e61",
+                        "on-secondary-fixed-variant": "#574500",
+                        "secondary-container": "#fed65b",
+                        "on-background": "#1a1c1c",
+                        "on-surface": "#1a1c1c",
+                        "outline": "#75777a",
+                        "inverse-primary": "#c6c6c9",
+                        "on-secondary-fixed": "#241a00",
+                        "background": "#f9f9f9",
+                        "secondary-fixed-dim": "#e9c349",
+                        "outline-variant": "#c5c6ca",
+                        "primary": "#000101",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#dadada",
+                        "primary-fixed": "#e2e2e5",
+                        "on-error-container": "#93000a",
+                        "secondary": "#735c00",
+                        "on-tertiary-fixed-variant": "#36485b",
+                        "on-primary-container": "#838486",
+                        "tertiary-fixed-dim": "#b5c8df",
+                        "tertiary-fixed": "#d1e4fb",
+                        "surface-container-high": "#e8e8e8",
+                        "primary-fixed-dim": "#c6c6c9",
+                        "on-primary-fixed-variant": "#454749",
+                        "primary-container": "#1a1c1e",
+                        "surface-container-low": "#f3f3f3",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffe088",
+                        "surface-variant": "#e2e2e2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "stack-unit": "8px",
+                        "container-max": "1280px",
+                        "gutter": "32px",
+                        "margin-mobile": "24px",
+                        "over-spacing": "128px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "headline-xl": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "headline-xl": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Playfair+Display:wght@600;700&display=swap');
+        
+        body {
+            background-color: #f9f9f9;
+            color: #1a1c1c;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .ambient-shadow {
+            box-shadow: 0 24px 64px -12px rgba(0, 0, 0, 0.04);
+        }
+        
+        .ambient-shadow-hover:hover {
+            box-shadow: 0 32px 80px -12px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-border {
+            border: 1px solid #e2e2e2;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-border:hover {
+            border-color: transparent;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+    </style>
+</head>
+<body class="font-body-md text-on-surface dark:text-inverse-on-surface pt-24 min-h-screen flex flex-col relative bg-background dark:bg-black">
+
+<!-- TopNavBar Component -->
+<nav class="fixed top-0 w-full z-50 bg-surface/85 dark:bg-black/85 backdrop-blur-md shadow-sm transition-all duration-300 ease-in-out border-b border-surface-variant dark:border-outline-variant">
+    <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+        <a href="index.html" class="font-headline-md text-headline-md tracking-tighter text-primary dark:text-inverse-on-surface hover:opacity-80 transition-opacity">
+            YOURWAY
+        </a>
+        <div class="hidden md:flex space-x-8">
+            <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant hover:text-primary dark:hover:text-inverse-on-surface transition-colors hover:opacity-80 duration-300" href="work.html">Portfolio</a>
+            <a class="font-label-caps text-label-caps text-primary dark:text-inverse-on-surface border-b border-primary dark:border-inverse-on-surface pb-1" href="process.html">Process</a>
+            <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant hover:text-primary dark:hover:text-inverse-on-surface transition-colors hover:opacity-80 duration-300" href="about.html">About</a>
+            <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant hover:text-primary dark:hover:text-inverse-on-surface transition-colors hover:opacity-80 duration-300" href="contact.html">Contact</a>
+        </div>
+        <div class="hidden md:flex items-center space-x-4">
+            <!-- Theme Toggle Button -->
+            <button id="theme-toggle-btn" class="text-primary dark:text-inverse-on-surface hover:text-secondary focus:outline-none p-2 rounded-full transition-colors flex items-center justify-center">
+                <span class="material-symbols-outlined text-2xl" id="theme-icon">dark_mode</span>
+            </button>
+            <a href="contact.html" class="font-label-caps text-label-caps bg-primary text-on-primary dark:bg-surface-container-lowest dark:text-primary border border-transparent dark:border-outline-variant px-6 py-3 rounded hover:opacity-95 transition-colors text-center">
+                Hire Me
+            </a>
+        </div>
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" class="md:hidden text-primary dark:text-inverse-on-surface focus:outline-none">
+            <span class="material-symbols-outlined text-3xl">menu</span>
+        </button>
+    </div>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav" class="hidden md:hidden bg-surface dark:bg-black border-t border-surface-variant dark:border-outline-variant px-margin-mobile py-6 flex flex-col space-y-4">
+        <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant py-2 border-b border-surface-variant/40 dark:border-outline-variant/40" href="work.html">Portfolio</a>
+        <a class="font-label-caps text-label-caps text-primary dark:text-inverse-on-surface py-2 border-b border-surface-variant/40 dark:border-outline-variant/40" href="process.html">Process</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant py-2 border-b border-surface-variant/40 dark:border-outline-variant/40" href="about.html">About</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant py-2 border-b border-surface-variant/40 dark:border-outline-variant/40" href="contact.html">Contact</a>
+        <div class="flex items-center justify-between py-2 border-b border-surface-variant/40 dark:border-outline-variant/40">
+            <span class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant">Toggle Theme</span>
+            <button id="theme-toggle-btn-mobile" class="text-primary dark:text-inverse-on-surface hover:text-secondary focus:outline-none p-2 rounded-full transition-colors flex items-center justify-center">
+                <span class="material-symbols-outlined text-2xl" id="theme-icon-mobile">dark_mode</span>
+            </button>
+        </div>
+        <a href="contact.html" class="font-label-caps text-label-caps bg-primary text-on-primary dark:bg-surface-container-lowest dark:text-primary py-3 rounded text-center block">Hire Me</a>
+    </div>
+</nav>
+
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-over-spacing">
+    <!-- Header Section -->
+    <header class="max-w-3xl mb-24 animate-fade-in-up stagger-1">
+        <span class="font-label-caps text-label-caps text-secondary tracking-widest uppercase mb-4 block">OUR WORKFLOW</span>
+        <h1 class="font-headline-xl text-headline-xl md:text-[80px] leading-tight mb-8">Creative Process</h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+            A disciplined methodology that connects initial user research and mathematical typography ratios directly to clean frontend implementations.
+        </p>
+    </header>
+
+    <!-- Timeline Wrapper -->
+    <div class="relative max-w-5xl mx-auto px-4 md:px-12 animate-fade-in-up stagger-2">
+        <!-- Vertical Line (Refined Gold) -->
+        <div class="absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] bg-[#D4AF37] transform -translate-x-1/2"></div>
+
+        <!-- Step 1 -->
+        <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between mb-24 group">
+            <!-- Node dot -->
+            <div class="absolute left-6 md:left-1/2 w-4 h-4 rounded-full bg-[#1A1C1E] border-2 border-[#D4AF37] transform -translate-x-1/2 z-10 transition-transform duration-300 group-hover:scale-125"></div>
+            
+            <!-- Left card (Content on Desktop) -->
+            <div class="w-full md:w-[45%] pl-12 md:pl-0 md:text-right">
+                <span class="font-label-caps text-label-caps text-secondary tracking-widest block mb-2 font-bold">PHASE 01</span>
+                <h3 class="font-headline-md text-headline-md text-2xl mb-4 leading-tight">Discovery & Strategy</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                    We begin with a thorough audit of your digital ecosystem. We clarify user requirements, conduct structural competitor mapping, and define functional design objectives.
+                </p>
+            </div>
+            
+            <!-- Spacer for alignment -->
+            <div class="hidden md:block w-[10%]"></div>
+            
+            <!-- Right side details/image -->
+            <div class="w-full md:w-[45%] pl-12 md:pl-8 mt-4 md:mt-0">
+                <div class="p-6 bg-surface-container/60 dark:bg-primary-container/40 rounded border border-surface-variant dark:border-outline-variant/20 hover:border-transparent ambient-shadow ambient-shadow-hover transition-all duration-300">
+                    <span class="font-label-caps text-[10px] text-primary dark:text-inverse-on-surface uppercase font-bold tracking-widest block mb-2">DELIVERABLES</span>
+                    <ul class="text-body-md text-on-surface-variant space-y-1.5 list-disc pl-4">
+                        <li>Brand Identity Audit Reports</li>
+                        <li>Technical Architecture Blueprint</li>
+                        <li>Development Timeline & Roadmaps</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relative flex flex-col md:flex-row-reverse items-start md:items-center justify-between mb-24 group">
+            <!-- Node dot -->
+            <div class="absolute left-6 md:left-1/2 w-4 h-4 rounded-full bg-[#1A1C1E] border-2 border-[#D4AF37] transform -translate-x-1/2 z-10 transition-transform duration-300 group-hover:scale-125"></div>
+            
+            <!-- Content card -->
+            <div class="w-full md:w-[45%] pl-12 md:pl-8">
+                <span class="font-label-caps text-label-caps text-secondary tracking-widest block mb-2 font-bold">PHASE 02</span>
+                <h3 class="font-headline-md text-headline-md text-2xl mb-4 leading-tight">Information Architecture</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                    Structuring the cognitive layer of your portal. Designing wireframes that maximize visual hierarchies, minimize layout shifts, and create smooth navigation paths.
+                </p>
+            </div>
+            
+            <!-- Spacer -->
+            <div class="hidden md:block w-[10%]"></div>
+            
+            <!-- Left side details/image (Desktop) -->
+            <div class="w-full md:w-[45%] pl-12 md:pl-0 md:text-right mt-4 md:mt-0">
+                <div class="p-6 bg-surface-container/60 dark:bg-primary-container/40 rounded border border-surface-variant dark:border-outline-variant/20 hover:border-transparent ambient-shadow ambient-shadow-hover transition-all duration-300">
+                    <span class="font-label-caps text-[10px] text-primary dark:text-inverse-on-surface uppercase font-bold tracking-widest block mb-2">DELIVERABLES</span>
+                    <ul class="text-body-md text-on-surface-variant space-y-1.5 list-disc pl-4 md:pl-0 md:pr-4 md:list-none">
+                        <li>Interactive Site Map Wireframes <span class="hidden md:inline">•</span></li>
+                        <li>High-Fidelity Flowcharts <span class="hidden md:inline">•</span></li>
+                        <li>Accessibility Target Mapping <span class="hidden md:inline">•</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between mb-24 group">
+            <!-- Node dot -->
+            <div class="absolute left-6 md:left-1/2 w-4 h-4 rounded-full bg-[#1A1C1E] border-2 border-[#D4AF37] transform -translate-x-1/2 z-10 transition-transform duration-300 group-hover:scale-125"></div>
+            
+            <!-- Content -->
+            <div class="w-full md:w-[45%] pl-12 md:pl-0 md:text-right">
+                <span class="font-label-caps text-label-caps text-secondary tracking-widest block mb-2 font-bold">PHASE 03</span>
+                <h3 class="font-headline-md text-headline-md text-2xl mb-4 leading-tight">Editorial Design Systems</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                    Applying colors, fonts, and micro-elevation shadows as detailed in `DESIGN.md`. Constructing a fluid grid system that maintains absolute design integrity across screen widths.
+                </p>
+            </div>
+            
+            <div class="hidden md:block w-[10%]"></div>
+            
+            <!-- Details -->
+            <div class="w-full md:w-[45%] pl-12 md:pl-8 mt-4 md:mt-0">
+                <div class="p-6 bg-surface-container/60 dark:bg-primary-container/40 rounded border border-surface-variant dark:border-outline-variant/20 hover:border-transparent ambient-shadow ambient-shadow-hover transition-all duration-300">
+                    <span class="font-label-caps text-[10px] text-primary dark:text-inverse-on-surface uppercase font-bold tracking-widest block mb-2">DELIVERABLES</span>
+                    <ul class="text-body-md text-on-surface-variant space-y-1.5 list-disc pl-4">
+                        <li>Global Design System Kit</li>
+                        <li>Premium Interactive Prototypes</li>
+                        <li>Digital & Print Typography Specs</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="relative flex flex-col md:flex-row-reverse items-start md:items-center justify-between mb-24 group">
+            <!-- Node dot -->
+            <div class="absolute left-6 md:left-1/2 w-4 h-4 rounded-full bg-[#1A1C1E] border-2 border-[#D4AF37] transform -translate-x-1/2 z-10 transition-transform duration-300 group-hover:scale-125"></div>
+            
+            <!-- Content -->
+            <div class="w-full md:w-[45%] pl-12 md:pl-8">
+                <span class="font-label-caps text-label-caps text-secondary tracking-widest block mb-2 font-bold">PHASE 04</span>
+                <h3 class="font-headline-md text-headline-md text-2xl mb-4 leading-tight">Elite Front-End Engineering</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                    Writing performant code, utilizing clean layout markup, integrating API endpoints, and implementing user interaction logic using CSS grids and Javascript triggers.
+                </p>
+            </div>
+            
+            <div class="hidden md:block w-[10%]"></div>
+            
+            <!-- Details -->
+            <div class="w-full md:w-[45%] pl-12 md:pl-0 md:text-right mt-4 md:mt-0">
+                <div class="p-6 bg-surface-container/60 dark:bg-primary-container/40 rounded border border-surface-variant dark:border-outline-variant/20 hover:border-transparent ambient-shadow ambient-shadow-hover transition-all duration-300">
+                    <span class="font-label-caps text-[10px] text-primary dark:text-inverse-on-surface uppercase font-bold tracking-widest block mb-2">DELIVERABLES</span>
+                    <ul class="text-body-md text-on-surface-variant space-y-1.5 list-disc pl-4 md:pl-0 md:pr-4 md:list-none">
+                        <li>SEO Optimized HTML5 Markup <span class="hidden md:inline">•</span></li>
+                        <li>Fluid Animations & CSS Transitions <span class="hidden md:inline">•</span></li>
+                        <li>Dynamic Javascript Control Logic <span class="hidden md:inline">•</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between group">
+            <!-- Node dot -->
+            <div class="absolute left-6 md:left-1/2 w-4 h-4 rounded-full bg-[#1A1C1E] border-2 border-[#D4AF37] transform -translate-x-1/2 z-10 transition-transform duration-300 group-hover:scale-125"></div>
+            
+            <!-- Content -->
+            <div class="w-full md:w-[45%] pl-12 md:pl-0 md:text-right">
+                <span class="font-label-caps text-label-caps text-secondary tracking-widest block mb-2 font-bold">PHASE 05</span>
+                <h3 class="font-headline-md text-headline-md text-2xl mb-4 leading-tight">Optimization & Launch</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                    Exhaustive performance testing, resolving any minor visual bugs, optimizing image assets, setting metadata configurations, and publishing to your host server.
+                </p>
+            </div>
+            
+            <div class="hidden md:block w-[10%]"></div>
+            
+            <!-- Details -->
+            <div class="w-full md:w-[45%] pl-12 md:pl-8 mt-4 md:mt-0">
+                <div class="p-6 bg-surface-container/60 dark:bg-primary-container/40 rounded border border-surface-variant dark:border-outline-variant/20 hover:border-transparent ambient-shadow ambient-shadow-hover transition-all duration-300">
+                    <span class="font-label-caps text-[10px] text-primary dark:text-inverse-on-surface uppercase font-bold tracking-widest block mb-2">DELIVERABLES</span>
+                    <ul class="text-body-md text-on-surface-variant space-y-1.5 list-disc pl-4">
+                        <li>Page Speed Performance Reports</li>
+                        <li>Search Engine Optimization Audit</li>
+                        <li>Fully Deployed Production Build</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom CTA -->
+    <section class="py-24 text-center mt-20 border-t border-surface-variant/40 dark:border-outline-variant/20 animate-fade-in-up stagger-3">
+        <h2 class="font-headline-md text-headline-md mb-6 max-w-xl mx-auto">Ready to experience this process on your brand?</h2>
+        <a href="contact.html" class="font-label-caps text-label-caps bg-primary text-on-primary dark:bg-surface-container-lowest dark:text-primary border border-transparent dark:border-outline-variant px-8 py-4 rounded text-center transition-colors inline-block hover:opacity-95 shadow-md">
+            Start a Project Partnership
+        </a>
+    </section>
+</main>
+
+<!-- Footer Component -->
+<footer class="w-full mt-stack-unit border-t border-surface-variant dark:border-outline-variant bg-surface/85 dark:bg-surface-dim/85 backdrop-blur-md">
+    <div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop py-margin-mobile md:py-8 max-w-container-max mx-auto">
+        <div class="font-headline-md text-headline-md text-primary dark:text-inverse-on-surface mb-6 md:mb-0">YOURWAY</div>
+        <div class="flex flex-wrap justify-center gap-6 mb-6 md:mb-0">
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">LinkedIn</a>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Instagram</a>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Behance</a>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Dribbble</a>
+        </div>
+        <div class="font-body-md text-body-md text-on-surface-variant dark:text-on-primary-fixed-variant">
+            © 2026 YOURWAY Studio. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle logic
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+
+    menuBtn.addEventListener('click', () => {
+        mobileNav.classList.toggle('hidden');
+        const icon = menuBtn.querySelector('span');
+        icon.textContent = mobileNav.classList.contains('hidden') ? 'menu' : 'close';
+    });
+
+    // Theme Toggle Logic
+    function applyTheme() {
+        const themeIcon = document.getElementById('theme-icon');
+        const themeIconMobile = document.getElementById('theme-icon-mobile');
+        const isDark = document.documentElement.classList.contains('dark');
+        
+        if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        if (themeIconMobile) themeIconMobile.textContent = isDark ? 'light_mode' : 'dark_mode';
+    }
+
+    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+    } else {
+        document.documentElement.classList.remove('dark');
+    }
+    applyTheme();
+
+    const toggleBtn = document.getElementById('theme-toggle-btn');
+    const toggleBtnMobile = document.getElementById('theme-toggle-btn-mobile');
+
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            applyTheme();
+        });
+    }
+    if (toggleBtnMobile) {
+        toggleBtnMobile.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            applyTheme();
+        });
+    }
+</script>
+</body>
+</html>
