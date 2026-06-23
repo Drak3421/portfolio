@@ -146,9 +146,51 @@
         .stagger-3 { animation-delay: 0.3s; }
         .stagger-4 { animation-delay: 0.4s; }
         .stagger-5 { animation-delay: 0.5s; }
+
+        /* Metallic Gold Gradient text styling */
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #735c00 0%, #a28100 50%, #fed65b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+        .dark .text-gradient-gold {
+            background: linear-gradient(135deg, #ffe088 0%, #e9c349 50%, #fed65b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f9f9f9;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c5c6ca;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #2f3131;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #75777a;
+        }
     </style>
 </head>
-<body class="font-body-md text-on-surface dark:text-inverse-on-surface pt-24 min-h-screen flex flex-col relative bg-background dark:bg-black">
+<body class="font-body-md text-on-surface dark:text-inverse-on-surface pt-24 min-h-screen flex flex-col relative bg-background dark:bg-black overflow-x-hidden">
+
+<!-- Ambient Background Glow Elements -->
+<div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+    <div class="absolute top-[-10%] left-[20%] w-[600px] h-[600px] rounded-full bg-secondary/5 dark:bg-secondary/10 blur-[120px]"></div>
+    <div class="absolute top-[40%] right-[-10%] w-[500px] h-[500px] rounded-full bg-[#745c00]/5 dark:bg-[#745c00]/10 blur-[100px]"></div>
+</div>
 
 <!-- TopNavBar Component -->
 <nav class="fixed top-0 w-full z-50 bg-surface/85 dark:bg-black/85 backdrop-blur-md shadow-sm transition-all duration-300 ease-in-out border-b border-surface-variant dark:border-outline-variant">
@@ -193,7 +235,7 @@
 </nav>
 
 <!-- Main Content Canvas -->
-<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-over-spacing">
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-over-spacing relative z-10">
     <div class="flex flex-col lg:flex-row gap-16 items-start">
         
         <!-- Left Column: Portrait & Stats -->
@@ -205,9 +247,8 @@
             <div class="max-w-md mx-auto lg:mx-0 space-y-6">
                 <div>
                     <span class="font-label-caps text-label-caps text-secondary block mb-1">AVAILABILITY</span>
-                    <p class="font-body-md text-primary dark:text-inverse-on-surface font-semibold flex items-center">
-                        <span class="w-2.5 h-2.5 rounded-full bg-green-500 inline-block mr-2 animate-pulse"></span>
-                        Accepting Orders
+                    <p class="font-body-md text-primary dark:text-inverse-on-surface font-semibold flex items-center availability-clock">
+                        <span class="avail-pulse"></span>AVAILABLE FOR PROJECTS
                     </p>
                 </div>
                 <div>
@@ -220,14 +261,14 @@
                 </div>
             </div>
         </div>
-
+ 
         <!-- Right Column: Narrative Biography & Skills -->
         <div class="w-full lg:w-3/5 space-y-16 animate-fade-in-up stagger-2">
             
             <!-- Bio Heading -->
             <div>
                 <span class="font-label-caps text-label-caps text-secondary tracking-widest uppercase mb-4 block">THE ARCHITECT</span>
-                <h1 class="font-headline-xl text-headline-xl text-5xl md:text-6xl leading-tight mb-8">Naman Yourway</h1>
+                <h1 class="font-headline-xl text-headline-xl text-5xl md:text-6xl leading-tight mb-8">Naman <span class="text-gradient-gold">Yourway</span></h1>
                 <div class="font-body-lg text-body-lg text-on-surface-variant space-y-6">
                     <p>
                         I work at the convergence of editorial minimalism and dynamic interactive software. With over eight years of experience directing interfaces, I design systems that resolve complexity and project confidence.
@@ -301,8 +342,9 @@
             <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Behance</a>
             <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Dribbble</a>
         </div>
-        <div class="font-body-md text-body-md text-on-surface-variant dark:text-on-primary-fixed-variant">
-            © 2026 YOURWAY Studio. All rights reserved.
+        <div class="font-body-md text-body-md text-on-surface-variant dark:text-on-primary-fixed-variant text-center md:text-right">
+            <div>© 2026 YOURWAY Studio. All rights reserved.</div>
+            <div class="mt-1 text-xs opacity-75 availability-clock"></div>
         </div>
     </div>
 </footer>
@@ -353,5 +395,7 @@
         });
     }
 </script>
+<!-- Global Interactions Engine -->
+<script src="interactions.js"></script>
 </body>
 </html>

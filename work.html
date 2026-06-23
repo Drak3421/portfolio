@@ -164,9 +164,51 @@
         .stagger-3 { animation-delay: 0.3s; }
         .stagger-4 { animation-delay: 0.4s; }
         .stagger-5 { animation-delay: 0.5s; }
+
+        /* Metallic Gold Gradient text styling */
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #735c00 0%, #a28100 50%, #fed65b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+        .dark .text-gradient-gold {
+            background: linear-gradient(135deg, #ffe088 0%, #e9c349 50%, #fed65b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f9f9f9;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c5c6ca;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #2f3131;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #75777a;
+        }
     </style>
 </head>
-<body class="font-body-md text-on-surface dark:text-inverse-on-surface pt-24 min-h-screen flex flex-col relative bg-background dark:bg-black">
+<body class="font-body-md text-on-surface dark:text-inverse-on-surface pt-24 min-h-screen flex flex-col relative bg-background dark:bg-black overflow-x-hidden">
+
+<!-- Ambient Background Glow Elements -->
+<div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+    <div class="absolute top-[-10%] left-[20%] w-[600px] h-[600px] rounded-full bg-secondary/5 dark:bg-secondary/10 blur-[120px]"></div>
+    <div class="absolute top-[40%] right-[-10%] w-[500px] h-[500px] rounded-full bg-[#745c00]/5 dark:bg-[#745c00]/10 blur-[100px]"></div>
+</div>
 
 <!-- TopNavBar Component -->
 <nav class="fixed top-0 w-full z-50 bg-surface/85 dark:bg-black/85 backdrop-blur-md shadow-sm transition-all duration-300 ease-in-out border-b border-surface-variant dark:border-outline-variant">
@@ -211,10 +253,10 @@
 </nav>
 
 <!-- Main Content Canvas -->
-<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-over-spacing">
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-over-spacing relative z-10">
     <!-- Header Section -->
     <header class="max-w-3xl mb-24 animate-fade-in-up stagger-1">
-        <h1 class="font-headline-xl text-headline-xl md:text-[80px] leading-tight mb-8">My Works</h1>
+        <h1 class="font-headline-xl text-headline-xl md:text-[80px] leading-tight mb-8">My <span class="text-gradient-gold">Works</span></h1>
         <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
             A deep dive into my AI-integrated solutions across web, mobile, and visual design. Each project represents a curated balance of technical precision and aesthetic minimalism.
         </p>
@@ -232,11 +274,11 @@
     <div class="masonry-grid" id="projects-grid">
         <!-- Project Card 1: Web -->
         <article data-category="web" data-id="darkflix" class="masonry-item group cursor-pointer animate-fade-in-up stagger-2 project-card">
-            <div class="relative overflow-hidden rounded-lg mb-4 bg-surface-container dark:bg-primary-container card-border dark:border-outline-variant/20 ambient-shadow ambient-shadow-hover transform transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.01]">
+            <div class="relative overflow-hidden rounded-lg mb-4 bg-surface-container dark:bg-primary-container card-border dark:border-outline-variant/20 ambient-shadow ambient-shadow-hover transform transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.01] spotlight-card">
                 <img alt="DarkFlix Interface" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" src="darkflix_mockup.png"/>
                 <div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500"></div>
             </div>
-            <div class="bg-surface-container dark:bg-primary-container p-6 rounded-lg transition-all duration-300 group-hover:bg-surface-container-high dark:group-hover:bg-primary">
+            <div class="bg-surface-container dark:bg-primary-container p-6 rounded-lg transition-all duration-300 group-hover:bg-surface-container-high dark:group-hover:bg-primary spotlight-card">
                 <div class="flex justify-between items-center mb-3">
                     <span class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant tracking-widest uppercase">Website</span>
                     <span class="material-symbols-outlined text-outline group-hover:text-primary dark:group-hover:text-inverse-on-surface transition-all duration-300 transform group-hover:translate-x-1 group-hover:-translate-y-1">arrow_outward</span>
@@ -248,11 +290,11 @@
 
         <!-- Project Card 2: Web App -->
         <article data-category="apps" data-id="darksync" class="masonry-item group cursor-pointer mt-12 md:mt-24 animate-fade-in-up stagger-3 project-card">
-            <div class="relative overflow-hidden rounded-lg mb-4 bg-surface-container dark:bg-primary-container card-border dark:border-outline-variant/20 ambient-shadow ambient-shadow-hover transform transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.01]">
+            <div class="relative overflow-hidden rounded-lg mb-4 bg-surface-container dark:bg-primary-container card-border dark:border-outline-variant/20 ambient-shadow ambient-shadow-hover transform transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.01] spotlight-card">
                 <img alt="DarkSync Interface" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" src="darksync_mockup.png"/>
                 <div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500"></div>
             </div>
-            <div class="bg-surface-container dark:bg-primary-container p-6 rounded-lg transition-all duration-300 group-hover:bg-surface-container-high dark:group-hover:bg-primary">
+            <div class="bg-surface-container dark:bg-primary-container p-6 rounded-lg transition-all duration-300 group-hover:bg-surface-container-high dark:group-hover:bg-primary spotlight-card">
                 <div class="flex justify-between items-center mb-3">
                     <span class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant tracking-widest uppercase">Web App</span>
                     <span class="material-symbols-outlined text-outline group-hover:text-primary dark:group-hover:text-inverse-on-surface transition-all duration-300 transform group-hover:translate-x-1 group-hover:-translate-y-1">arrow_outward</span>
@@ -264,11 +306,11 @@
 
         <!-- Project Card 3: Web -->
         <article data-category="web" data-id="link-vault" class="masonry-item group cursor-pointer animate-fade-in-up stagger-4 project-card">
-            <div class="relative overflow-hidden rounded-lg mb-4 bg-surface-container dark:bg-primary-container card-border dark:border-outline-variant/20 ambient-shadow ambient-shadow-hover transform transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.01]">
+            <div class="relative overflow-hidden rounded-lg mb-4 bg-surface-container dark:bg-primary-container card-border dark:border-outline-variant/20 ambient-shadow ambient-shadow-hover transform transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.01] spotlight-card">
                 <img alt="Link Vault Interface" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" src="link_vault_mockup.png"/>
                 <div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500"></div>
             </div>
-            <div class="bg-surface-container dark:bg-primary-container p-6 rounded-lg transition-all duration-300 group-hover:bg-surface-container-high dark:group-hover:bg-primary">
+            <div class="bg-surface-container dark:bg-primary-container p-6 rounded-lg transition-all duration-300 group-hover:bg-surface-container-high dark:group-hover:bg-primary spotlight-card">
                 <div class="flex justify-between items-center mb-3">
                     <span class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant tracking-widest uppercase">Website</span>
                     <span class="material-symbols-outlined text-outline group-hover:text-primary dark:group-hover:text-inverse-on-surface transition-all duration-300 transform group-hover:translate-x-1 group-hover:-translate-y-1">arrow_outward</span>
@@ -280,17 +322,33 @@
 
         <!-- Project Card 4: Web -->
         <article data-category="web" data-id="dark-link-hub" class="masonry-item group cursor-pointer mt-12 md:mt-24 animate-fade-in-up stagger-5 project-card">
-            <div class="relative overflow-hidden rounded-lg mb-4 bg-surface-container dark:bg-primary-container card-border dark:border-outline-variant/20 ambient-shadow ambient-shadow-hover transform transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.01]">
+            <div class="relative overflow-hidden rounded-lg mb-4 bg-surface-container dark:bg-primary-container card-border dark:border-outline-variant/20 ambient-shadow ambient-shadow-hover transform transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.01] spotlight-card">
                 <img alt="Dark Link Hub Interface" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" src="dark_link_hub_mockup.png"/>
                 <div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500"></div>
             </div>
-            <div class="bg-surface-container dark:bg-primary-container p-6 rounded-lg transition-all duration-300 group-hover:bg-surface-container-high dark:group-hover:bg-primary">
+            <div class="bg-surface-container dark:bg-primary-container p-6 rounded-lg transition-all duration-300 group-hover:bg-surface-container-high dark:group-hover:bg-primary spotlight-card">
                 <div class="flex justify-between items-center mb-3">
                     <span class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant tracking-widest uppercase">Website</span>
                     <span class="material-symbols-outlined text-outline group-hover:text-primary dark:group-hover:text-inverse-on-surface transition-all duration-300 transform group-hover:translate-x-1 group-hover:-translate-y-1">arrow_outward</span>
                 </div>
                 <h2 class="font-headline-md text-headline-md mb-4 leading-tight">Dark Link Hub</h2>
                 <p class="font-body-md text-body-md text-on-surface-variant">An immersive link directory platform featuring falling snow particles, floating music controllers, and localized clocks.</p>
+            </div>
+        </article>
+
+        <!-- Project Card 5: Web -->
+        <article data-category="web" data-id="mahadev-properties" class="masonry-item group cursor-pointer animate-fade-in-up stagger-1 project-card">
+            <div class="relative overflow-hidden rounded-lg mb-4 bg-surface-container dark:bg-primary-container card-border dark:border-outline-variant/20 ambient-shadow ambient-shadow-hover transform transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.01] spotlight-card">
+                <img alt="Mahadev Real Estate Interface" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" src="mahadev_real_estate_mockup.png"/>
+                <div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500"></div>
+            </div>
+            <div class="bg-surface-container dark:bg-primary-container p-6 rounded-lg transition-all duration-300 group-hover:bg-surface-container-high dark:group-hover:bg-primary spotlight-card">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant tracking-widest uppercase">Website</span>
+                    <span class="material-symbols-outlined text-outline group-hover:text-primary dark:group-hover:text-inverse-on-surface transition-all duration-300 transform group-hover:translate-x-1 group-hover:-translate-y-1">arrow_outward</span>
+                </div>
+                <h2 class="font-headline-md text-headline-md mb-4 leading-tight">Mahadev Real Estate</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">A luxury properties portal featuring custom glassmorphic panels, real-time client consultations booking, and administrative listing panels.</p>
             </div>
         </article>
     </div>
@@ -307,10 +365,11 @@
     <div class="flex min-h-screen items-center justify-center p-4 sm:p-6 md:p-20 relative">
         <div class="relative w-full max-w-4xl bg-background dark:bg-black rounded-lg shadow-2xl border border-surface-variant dark:border-outline-variant/30 overflow-hidden flex flex-col md:flex-row transform transition-all duration-500 scale-95 opacity-0" id="modal-content">
             
-            <!-- Left Side: Image -->
-            <div class="w-full md:w-1/2 bg-surface-container dark:bg-primary-container relative">
-                <img id="modal-img" class="w-full h-full object-cover min-h-[300px] md:min-h-[500px]" src="" alt=""/>
-                <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+            <!-- Left Side: Media (Image or Video) -->
+            <div class="w-full md:w-1/2 bg-[#0c0c0e] relative flex items-center justify-center overflow-hidden min-h-[300px] md:min-h-[500px]">
+                <img id="modal-img" class="w-full h-full object-cover hidden" src="" alt=""/>
+                <video id="modal-video" class="w-full h-full object-contain hidden animate-fade-in" autoplay loop muted playsinline></video>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>
             </div>
 
             <!-- Right Side: Content -->
@@ -342,6 +401,10 @@
 
                     <!-- Description -->
                     <div class="space-y-4 text-on-surface-variant dark:text-on-primary-fixed-variant text-body-md">
+                        <div>
+                            <span class="font-label-caps text-xs text-primary dark:text-inverse-on-surface block uppercase mb-2 font-bold">Tech Stack</span>
+                            <div id="modal-tech" class="flex flex-wrap gap-2"></div>
+                        </div>
                         <p id="modal-desc-1"></p>
                         <div>
                             <span class="font-label-caps text-xs text-primary dark:text-inverse-on-surface block uppercase mb-1 font-bold">The Challenge</span>
@@ -378,8 +441,9 @@
             <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Behance</a>
             <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Dribbble</a>
         </div>
-        <div class="font-body-md text-body-md text-on-surface-variant dark:text-on-primary-fixed-variant">
-            © 2026 YOURWAY Studio. All rights reserved.
+        <div class="font-body-md text-body-md text-on-surface-variant dark:text-on-primary-fixed-variant text-center md:text-right">
+            <div>© 2026 YOURWAY Studio. All rights reserved.</div>
+            <div class="mt-1 text-xs opacity-75 availability-clock"></div>
         </div>
     </div>
 </footer>
@@ -397,7 +461,9 @@
             challenge: "Enabling instant link submissions with zero-login requirements while implementing password-protected administration panels and search routing.",
             solution: "Designed and engineered a dark mode UI featuring categorized tag filters, random item shuffle selectors, and a custom CSS ambient glow backdrop.",
             img: "darkflix_mockup.png",
-            link: "https://drak3421.github.io/MY-BEST/"
+            video: "darkflix_recording.mp4",
+            link: "https://drak3421.github.io/MY-BEST/",
+            tech: ["HTML5", "CSS Glows", "ES6 JavaScript", "Responsive Grid", "Admin Dashboard"]
         },
         "darksync": {
             title: "DarkSync",
@@ -409,7 +475,9 @@
             challenge: "Establishing seamless task syncing across multiple browsers and devices without manual database setups, while maintaining secure PIN validation.",
             solution: "Designed a clean, responsive Inter and Montserrat UI utilizing Leaflet maps, Google Fonts, and local cache handlers.",
             img: "darksync_mockup.png",
-            link: "https://drak3421.github.io/DarkSync/"
+            video: "darksync_recording.mp4",
+            link: "https://drak3421.github.io/DarkSync/",
+            tech: ["Progressive Web App", "Leaflet Maps", "Google Fonts", "Local Cache Sync", "Pin Security"]
         },
         "link-vault": {
             title: "Link Vault",
@@ -421,7 +489,9 @@
             challenge: "Managing dynamic bookmark indices and custom security controls while keeping search lookups extremely fast.",
             solution: "Designed a clean dashboard layout with fluid state transitions and client-side index filtering.",
             img: "link_vault_mockup.png",
-            link: "https://lainkvault1234.lovable.app/"
+            video: "link_vault_recording.mp4",
+            link: "https://lainkvault1234.lovable.app/",
+            tech: ["Client-side Caching", "Responsive Layout", "Minimalist Grids", "Tailwind CSS", "Search Filters"]
         },
         "dark-link-hub": {
             title: "Dark Link Hub",
@@ -433,7 +503,23 @@
             challenge: "Implementing a smooth, low-latency snow animation layer and ambient audio playback that doesn't block DOM rendering.",
             solution: "Formulated a hardware-accelerated CSS snowfall routine combined with audio context buffering and blurred overlays.",
             img: "dark_link_hub_mockup.png",
-            link: "https://drak3421.github.io/dark-link-hub/"
+            video: "dark_link_hub_recording.mp4",
+            link: "https://drak3421.github.io/dark-link-hub/",
+            tech: ["Audio Context API", "Canvas Animations", "Localized Clocks", "CSS Particles", "Hardware Acceleration"]
+        },
+        "mahadev-properties": {
+            title: "Mahadev Real Estate",
+            category: "Website",
+            client: "Mahadev Group",
+            role: "Frontend Architect",
+            year: "2026",
+            desc1: "A premium luxury real estate platform featuring dynamic property showcases, filter tabs for sold and active listings, real-time consultation booking, and a secured administrator owner panel.",
+            challenge: "Implementing a clean glassmorphic theme that works well in both light and dark modes while building high-contrast input forms for bookings and call requests.",
+            solution: "Formulated a hardware-accelerated CSS theme backdrop with custom Outfit/Inter typography hierarchy and a dynamic local list state management system.",
+            img: "mahadev_real_estate_mockup.png",
+            video: "mahadev_real_estate_recording.mp4",
+            link: "https://drak3421.github.io/property/",
+            tech: ["Glassmorphism", "Outfit Font", "Dynamic Filtering", "Owner Admin Panel", "Consultation Scheduler"]
         }
     };
 
@@ -486,8 +572,9 @@
     const modalCloseBtn = document.getElementById('modal-close-btn');
 
     const modalImg = document.getElementById('modal-img');
+    const modalVideo = document.getElementById('modal-video');
     const modalCategory = document.getElementById('modal-category');
-    const modalTitle = document.getElementById('modal-title');
+    const modalTitle = document.getElementById('project-modal')?.querySelector('#modal-title') || document.getElementById('modal-title');
     const modalClient = document.getElementById('modal-client');
     const modalRole = document.getElementById('modal-role');
     const modalYear = document.getElementById('modal-year');
@@ -500,8 +587,26 @@
         const data = projectData[id];
         if (!data) return;
 
-        modalImg.src = data.img;
-        modalImg.alt = data.title;
+        // Populate media dynamically
+        if (data.video) {
+            modalImg.classList.add('hidden');
+            if (modalVideo) {
+                modalVideo.src = data.video;
+                modalVideo.classList.remove('hidden');
+                modalVideo.load();
+                modalVideo.play().catch(err => console.log("Video autoplay prevented:", err));
+            }
+        } else {
+            if (modalVideo) {
+                modalVideo.classList.add('hidden');
+                modalVideo.pause();
+                modalVideo.src = "";
+            }
+            modalImg.src = data.img;
+            modalImg.alt = data.title;
+            modalImg.classList.remove('hidden');
+        }
+
         modalCategory.textContent = data.category;
         modalTitle.textContent = data.title;
         modalClient.textContent = data.client;
@@ -510,6 +615,20 @@
         modalDesc1.textContent = data.desc1;
         modalChallenge.textContent = data.challenge;
         modalSolution.textContent = data.solution;
+
+        // Render Technology Badges
+        const techContainer = document.getElementById('modal-tech');
+        if (techContainer) {
+            techContainer.innerHTML = '';
+            if (data.tech) {
+                data.tech.forEach(t => {
+                    const badge = document.createElement('span');
+                    badge.className = 'font-label-caps text-[10px] px-2.5 py-1 rounded bg-surface-container dark:bg-black border border-surface-variant dark:border-outline-variant/30 text-on-surface-variant dark:text-inverse-on-surface tracking-wider font-semibold';
+                    badge.textContent = t;
+                    techContainer.appendChild(badge);
+                });
+            }
+        }
 
         if (data.link) {
             modalLinkBtn.href = data.link;
@@ -531,6 +650,14 @@
     function closeModal() {
         modalContent.classList.remove('scale-100', 'opacity-100');
         modalContent.classList.add('scale-95', 'opacity-0');
+        
+        // Pause and release video resources
+        if (modalVideo) {
+            modalVideo.pause();
+            modalVideo.removeAttribute('src'); 
+            modalVideo.load();
+        }
+
         setTimeout(() => {
             modal.classList.add('hidden');
             document.body.style.overflow = 'auto'; // Re-enable background scrolling
@@ -590,5 +717,7 @@
         });
     }
 </script>
+<!-- Global Interactions Engine -->
+<script src="interactions.js"></script>
 </body>
 </html>

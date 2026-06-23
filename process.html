@@ -146,9 +146,51 @@
         .stagger-3 { animation-delay: 0.3s; }
         .stagger-4 { animation-delay: 0.4s; }
         .stagger-5 { animation-delay: 0.5s; }
+
+        /* Metallic Gold Gradient text styling */
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #735c00 0%, #a28100 50%, #fed65b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+        .dark .text-gradient-gold {
+            background: linear-gradient(135deg, #ffe088 0%, #e9c349 50%, #fed65b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f9f9f9;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c5c6ca;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #2f3131;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #75777a;
+        }
     </style>
 </head>
-<body class="font-body-md text-on-surface dark:text-inverse-on-surface pt-24 min-h-screen flex flex-col relative bg-background dark:bg-black">
+<body class="font-body-md text-on-surface dark:text-inverse-on-surface pt-24 min-h-screen flex flex-col relative bg-background dark:bg-black overflow-x-hidden">
+
+<!-- Ambient Background Glow Elements -->
+<div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+    <div class="absolute top-[-10%] left-[20%] w-[600px] h-[600px] rounded-full bg-secondary/5 dark:bg-secondary/10 blur-[120px]"></div>
+    <div class="absolute top-[40%] right-[-10%] w-[500px] h-[500px] rounded-full bg-[#745c00]/5 dark:bg-[#745c00]/10 blur-[100px]"></div>
+</div>
 
 <!-- TopNavBar Component -->
 <nav class="fixed top-0 w-full z-50 bg-surface/85 dark:bg-black/85 backdrop-blur-md shadow-sm transition-all duration-300 ease-in-out border-b border-surface-variant dark:border-outline-variant">
@@ -193,11 +235,11 @@
 </nav>
 
 <!-- Main Content Canvas -->
-<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-over-spacing">
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-over-spacing relative z-10">
     <!-- Header Section -->
     <header class="max-w-3xl mb-24 animate-fade-in-up stagger-1">
         <span class="font-label-caps text-label-caps text-secondary tracking-widest uppercase mb-4 block">OUR WORKFLOW</span>
-        <h1 class="font-headline-xl text-headline-xl md:text-[80px] leading-tight mb-8">Creative Process</h1>
+        <h1 class="font-headline-xl text-headline-xl md:text-[80px] leading-tight mb-8">Creative <span class="text-gradient-gold">Process</span></h1>
         <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
             A disciplined methodology that connects initial user research and mathematical typography ratios directly to clean frontend implementations.
         </p>
@@ -205,8 +247,10 @@
 
     <!-- Timeline Wrapper -->
     <div class="relative max-w-5xl mx-auto px-4 md:px-12 animate-fade-in-up stagger-2">
-        <!-- Vertical Line (Refined Gold) -->
-        <div class="absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] bg-[#D4AF37] transform -translate-x-1/2"></div>
+        <!-- Vertical Line (Refined Gold Underlay) -->
+        <div class="absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] bg-surface-variant/40 dark:bg-outline-variant/20 transform -translate-x-1/2"></div>
+        <!-- Vertical Line Active Progress (Refined Gold Overlay) -->
+        <div id="timeline-progress" class="absolute left-6 md:left-1/2 top-0 w-[2px] bg-[#D4AF37] transform -translate-x-1/2 origin-top" style="height: 0%;"></div>
 
         <!-- Step 1 -->
         <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between mb-24 group">
@@ -356,6 +400,57 @@
         </div>
     </div>
 
+    <!-- FAQ Section -->
+    <section class="max-w-4xl mx-auto mt-32 border-t border-surface-variant/50 pt-16 animate-fade-in-up stagger-3 text-left">
+        <span class="font-label-caps text-label-caps text-secondary tracking-widest block mb-6">FREQUENT QUESTIONS</span>
+        <h2 class="font-headline-md text-headline-md mb-12">Process & Partnership FAQ</h2>
+        
+        <div class="space-y-6">
+            <!-- FAQ 1 -->
+            <div class="border-b border-surface-variant/40 dark:border-outline-variant/20 pb-4">
+                <button class="faq-toggle-btn w-full flex justify-between items-center text-left py-2 focus:outline-none group">
+                    <span class="font-body-md text-primary dark:text-inverse-on-surface font-semibold text-lg group-hover:text-secondary transition-colors">How long does a website design and development cycle take?</span>
+                    <span class="material-symbols-outlined transform transition-transform duration-300 text-on-surface-variant">expand_more</span>
+                </button>
+                <div class="faq-content hidden mt-2 text-on-surface-variant text-body-md leading-relaxed pr-8">
+                    Typically about 3 to 4 days, depending on how much priority you want to give to your project and its overall scope.
+                </div>
+            
+            <!-- FAQ 2 -->
+            <div class="border-b border-surface-variant/40 dark:border-outline-variant/20 pb-4">
+                <button class="faq-toggle-btn w-full flex justify-between items-center text-left py-2 focus:outline-none group">
+                    <span class="font-body-md text-primary dark:text-inverse-on-surface font-semibold text-lg group-hover:text-secondary transition-colors">What technologies do you specialize in?</span>
+                    <span class="material-symbols-outlined transform transition-transform duration-300 text-on-surface-variant">expand_more</span>
+                </button>
+                <div class="faq-content hidden mt-2 text-on-surface-variant text-body-md leading-relaxed pr-8">
+                    We specialize in modern frontend engineering utilizing HTML5, ES6+ Javascript, and Tailwind CSS. We also implement Progressive Web Apps (PWA), audio/video hardware acceleration contexts, Leaflet mapping utilities, and serverless AI routing layers.
+                </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="border-b border-surface-variant/40 dark:border-outline-variant/20 pb-4">
+                <button class="faq-toggle-btn w-full flex justify-between items-center text-left py-2 focus:outline-none group">
+                    <span class="font-body-md text-primary dark:text-inverse-on-surface font-semibold text-lg group-hover:text-secondary transition-colors">How do you approach search optimization (SEO) and site performance?</span>
+                    <span class="material-symbols-outlined transform transition-transform duration-300 text-on-surface-variant">expand_more</span>
+                </button>
+                <div class="faq-content hidden mt-2 text-on-surface-variant text-body-md leading-relaxed pr-8">
+                    Performance is a core pillar. We ensure clean semantic layouts, write optimized script loops to prevent main-thread blockage, optimize all visual media assets, and strictly implement title tag, meta description, and header structure hierarchy best practices.
+                </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="border-b border-surface-variant/40 dark:border-outline-variant/20 pb-4">
+                <button class="faq-toggle-btn w-full flex justify-between items-center text-left py-2 focus:outline-none group">
+                    <span class="font-body-md text-primary dark:text-inverse-on-surface font-semibold text-lg group-hover:text-secondary transition-colors">Do you provide maintenance and post-launch support?</span>
+                    <span class="material-symbols-outlined transform transition-transform duration-300 text-on-surface-variant">expand_more</span>
+                </button>
+                <div class="faq-content hidden mt-2 text-on-surface-variant text-body-md leading-relaxed pr-8">
+                    Yes, we offer ongoing maintenance agreements to handle domain management, SSL updates, performance audits, and regular content adjustments as your platform scales.
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Bottom CTA -->
     <section class="py-24 text-center mt-20 border-t border-surface-variant/40 dark:border-outline-variant/20 animate-fade-in-up stagger-3">
         <h2 class="font-headline-md text-headline-md mb-6 max-w-xl mx-auto">Ready to experience this process on your brand?</h2>
@@ -375,13 +470,25 @@
             <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Behance</a>
             <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Dribbble</a>
         </div>
-        <div class="font-body-md text-body-md text-on-surface-variant dark:text-on-primary-fixed-variant">
-            © 2026 YOURWAY Studio. All rights reserved.
+        <div class="font-body-md text-body-md text-on-surface-variant dark:text-on-primary-fixed-variant text-center md:text-right">
+            <div>© 2026 YOURWAY Studio. All rights reserved.</div>
+            <div class="mt-1 text-xs opacity-75 availability-clock"></div>
         </div>
     </div>
 </footer>
 
 <script>
+    // FAQ Accordion Logic
+    const faqButtons = document.querySelectorAll('.faq-toggle-btn');
+    faqButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('.material-symbols-outlined');
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        });
+    });
+
     // Mobile menu toggle logic
     const menuBtn = document.getElementById('mobile-menu-btn');
     const mobileNav = document.getElementById('mobile-nav');
@@ -426,6 +533,54 @@
             applyTheme();
         });
     }
+</script>
+<!-- Global Interactions Engine -->
+<script src="interactions.js"></script>
+
+<script>
+    // Scroll-Activated Process Timeline
+    (function() {
+        const progress = document.getElementById('timeline-progress');
+        const wrapper = progress ? progress.parentElement : null;
+        if (!progress || !wrapper) return;
+
+        function updateTimeline() {
+            const rect = wrapper.getBoundingClientRect();
+            const viewportHeight = window.innerHeight;
+            const triggerPoint = viewportHeight / 2;
+            const containerTop = rect.top;
+            const containerHeight = rect.height;
+            
+            let scrolled = triggerPoint - containerTop;
+            let percent = (scrolled / containerHeight) * 100;
+            
+            percent = Math.max(0, Math.min(100, percent));
+            progress.style.height = `${percent}%`;
+
+            const steps = wrapper.querySelectorAll('.group');
+            steps.forEach(step => {
+                const stepRect = step.getBoundingClientRect();
+                const stepCenter = stepRect.top + (stepRect.height / 2);
+                if (stepCenter < triggerPoint) {
+                    step.classList.add('step-active');
+                    const h3 = step.querySelector('h3');
+                    if (h3) {
+                        h3.classList.add('text-gradient-gold');
+                    }
+                } else {
+                    step.classList.remove('step-active');
+                    const h3 = step.querySelector('h3');
+                    if (h3) {
+                        h3.classList.remove('text-gradient-gold');
+                    }
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateTimeline);
+        window.addEventListener('resize', updateTimeline);
+        updateTimeline(); // initial run
+    })();
 </script>
 </body>
 </html>

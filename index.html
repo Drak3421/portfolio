@@ -146,9 +146,120 @@
         .stagger-3 { animation-delay: 0.3s; }
         .stagger-4 { animation-delay: 0.4s; }
         .stagger-5 { animation-delay: 0.5s; }
+
+        /* Metallic Gold Gradient text styling */
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #735c00 0%, #a28100 50%, #fed65b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+        .dark .text-gradient-gold {
+            background: linear-gradient(135deg, #ffe088 0%, #e9c349 50%, #fed65b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f9f9f9;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c5c6ca;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #2f3131;
+            border-radius: 4px;
+        }
+        /* 3D revolving mockups animation */
+        @keyframes revolve {
+            from {
+                transform: rotateY(0deg) rotateX(-5deg);
+            }
+            to {
+                transform: rotateY(360deg) rotateX(-5deg);
+            }
+        }
+        
+        .revolving-container {
+            transform-style: preserve-3d;
+            animation: revolve 65s linear infinite;
+        }
+
+        :root {
+            --carousel-radius: 180px;
+        }
+        @media (min-width: 640px) {
+            :root {
+                --carousel-radius: 300px;
+            }
+        }
+        @media (min-width: 768px) {
+            :root {
+                --carousel-radius: 440px;
+            }
+        }
+        @media (min-width: 1024px) {
+            :root {
+                --carousel-radius: 560px;
+            }
+        }
+
+        .revolving-card {
+            position: absolute;
+            inset: 0;
+            backface-visibility: visible;
+            transform-style: preserve-3d;
+        }
+
+        .card-1 { transform: rotateY(0deg) translateZ(var(--carousel-radius)); }
+        .card-2 { transform: rotateY(72deg) translateZ(var(--carousel-radius)); }
+        .card-3 { transform: rotateY(144deg) translateZ(var(--carousel-radius)); }
+        .card-4 { transform: rotateY(216deg) translateZ(var(--carousel-radius)); }
+        .card-5 { transform: rotateY(288deg) translateZ(var(--carousel-radius)); }
     </style>
 </head>
-<body class="font-body-md text-on-surface dark:text-inverse-on-surface pt-24 min-h-screen flex flex-col relative bg-background dark:bg-black">
+<body class="font-body-md text-on-surface dark:text-inverse-on-surface pt-24 min-h-screen flex flex-col relative bg-background dark:bg-black overflow-x-hidden">
+
+<!-- Ambient Background Glow Elements -->
+<div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+    <div class="absolute top-[-10%] left-[20%] w-[600px] h-[600px] rounded-full bg-secondary/5 dark:bg-secondary/10 blur-[120px]"></div>
+    <div class="absolute top-[40%] right-[-10%] w-[500px] h-[500px] rounded-full bg-[#745c00]/5 dark:bg-[#745c00]/10 blur-[100px]"></div>
+</div>
+
+<!-- Revolving 3D Mockup Cards Background -->
+<div class="absolute top-[8%] sm:top-[12%] md:top-[16%] left-0 w-full h-[400px] sm:h-[500px] md:h-[600px] overflow-hidden pointer-events-none z-0 flex items-center justify-center" style="perspective: 1200px;">
+    <div class="relative w-[140px] h-[87px] sm:w-[220px] sm:h-[137px] md:w-[280px] md:h-[175px] revolving-container">
+        <!-- Card 1 -->
+        <div class="revolving-card card-1 rounded-lg overflow-hidden border border-outline-variant/20 dark:border-outline-variant/10 shadow-2xl bg-surface-container dark:bg-primary-container opacity-[0.18] dark:opacity-[0.18]">
+            <img src="darkflix_mockup.png" class="w-full h-full object-cover" alt="DarkFlix Mockup"/>
+        </div>
+        <!-- Card 2 -->
+        <div class="revolving-card card-2 rounded-lg overflow-hidden border border-outline-variant/20 dark:border-outline-variant/10 shadow-2xl bg-surface-container dark:bg-primary-container opacity-[0.18] dark:opacity-[0.18]">
+            <img src="darksync_mockup.png" class="w-full h-full object-cover" alt="DarkSync Mockup"/>
+        </div>
+        <!-- Card 3 -->
+        <div class="revolving-card card-3 rounded-lg overflow-hidden border border-outline-variant/20 dark:border-outline-variant/10 shadow-2xl bg-surface-container dark:bg-primary-container opacity-[0.18] dark:opacity-[0.18]">
+            <img src="link_vault_mockup.png" class="w-full h-full object-cover" alt="Link Vault Mockup"/>
+        </div>
+        <!-- Card 4 -->
+        <div class="revolving-card card-4 rounded-lg overflow-hidden border border-outline-variant/20 dark:border-outline-variant/10 shadow-2xl bg-surface-container dark:bg-primary-container opacity-[0.18] dark:opacity-[0.18]">
+            <img src="dark_link_hub_mockup.png" class="w-full h-full object-cover" alt="Dark Link Hub Mockup"/>
+        </div>
+        <!-- Card 5 -->
+        <div class="revolving-card card-5 rounded-lg overflow-hidden border border-outline-variant/20 dark:border-outline-variant/10 shadow-2xl bg-surface-container dark:bg-primary-container opacity-[0.18] dark:opacity-[0.18]">
+            <img src="mahadev_real_estate_mockup.png" class="w-full h-full object-cover" alt="Mahadev Real Estate Mockup"/>
+        </div>
+    </div>
+</div>
 
 <!-- TopNavBar Component -->
 <nav class="fixed top-0 w-full z-50 bg-surface/85 dark:bg-black/85 backdrop-blur-md shadow-sm transition-all duration-300 ease-in-out border-b border-surface-variant dark:border-outline-variant">
@@ -193,12 +304,15 @@
 </nav>
 
 <!-- Main Hero Section -->
-<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-24 relative z-10">
     <!-- Hero Text -->
     <section class="max-w-4xl mb-24 md:mb-32 animate-fade-in-up stagger-1">
-        <span class="font-label-caps text-label-caps text-secondary tracking-widest uppercase mb-4 block">DESIGN STUDIO & INTELLIGENT SYSTEMS</span>
+        <div class="font-label-caps text-label-caps text-secondary tracking-widest uppercase mb-6 flex items-center availability-clock">
+            <span class="avail-pulse"></span>AVAILABLE FOR PROJECTS
+        </div>
+        <span class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-fixed-variant tracking-widest uppercase mb-4 block">DESIGN STUDIO & INTELLIGENT SYSTEMS</span>
         <h1 class="font-headline-xl text-headline-xl md:text-[80px] leading-tight mb-8">
-            Designing clarity. Crafting precision systems.
+            Designing clarity. Crafting <span class="text-gradient-gold">precision systems.</span>
         </h1>
         <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-12">
             I balance traditional editorial elegance with modern digital intelligence. Creating elite interfaces, immersive visual identities, and interactive software systems that scale.
@@ -256,7 +370,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
             <!-- Featured Card 1 -->
             <a href="work.html" class="group block cursor-pointer">
-                <div class="relative overflow-hidden rounded-lg mb-6 bg-surface-container card-border ambient-shadow ambient-shadow-hover transform transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.01]">
+                <div class="relative overflow-hidden rounded-lg mb-6 bg-surface-container dark:bg-primary-container card-border dark:border-outline-variant/20 ambient-shadow ambient-shadow-hover transform transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.01]">
                     <img alt="DarkFlix Platform" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" src="darkflix_mockup.png"/>
                     <div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500"></div>
                 </div>
@@ -272,7 +386,7 @@
 
             <!-- Featured Card 2 -->
             <a href="work.html" class="group block cursor-pointer md:mt-12">
-                <div class="relative overflow-hidden rounded-lg mb-6 bg-surface-container card-border ambient-shadow ambient-shadow-hover transform transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.01]">
+                <div class="relative overflow-hidden rounded-lg mb-6 bg-surface-container dark:bg-primary-container card-border dark:border-outline-variant/20 ambient-shadow ambient-shadow-hover transform transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.01]">
                     <img alt="DarkSync Interface" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" src="darksync_mockup.png"/>
                     <div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500"></div>
                 </div>
@@ -290,7 +404,7 @@
 
     <!-- Bottom Call To Action -->
     <section class="py-24 text-center animate-fade-in-up stagger-4">
-        <h2 class="font-headline-md text-headline-md mb-6 max-w-xl mx-auto">Have a project in mind? Let's build it together.</h2>
+        <h2 class="font-headline-md text-headline-md mb-6 max-w-2xl mx-auto uppercase tracking-wide">REMEMBER: WE DON'T BUILD PRODUCTS. WE BUILD EXPERIENCES.</h2>
         <a href="contact.html" class="font-label-caps text-label-caps bg-secondary text-on-secondary dark:bg-secondary-container dark:text-on-secondary-fixed hover:bg-secondary-container dark:hover:bg-secondary px-8 py-4 rounded text-center transition-colors inline-block font-semibold shadow-md">
             Get In Touch
         </a>
@@ -307,8 +421,9 @@
             <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Behance</a>
             <a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Dribbble</a>
         </div>
-        <div class="font-body-md text-body-md text-on-surface-variant dark:text-on-primary-fixed-variant">
-            © 2026 YOURWAY Studio. All rights reserved.
+        <div class="font-body-md text-body-md text-on-surface-variant dark:text-on-primary-fixed-variant text-center md:text-right">
+            <div>© 2026 YOURWAY Studio. All rights reserved.</div>
+            <div class="mt-1 text-xs opacity-75 availability-clock"></div>
         </div>
     </div>
 </footer>
@@ -358,6 +473,91 @@
             applyTheme();
         });
     }
+</script>
+
+<!-- Global Interactions Engine -->
+<script src="interactions.js"></script>
+
+<script>
+    // 3D Carousel Interactive Controls (Drag to Rotate & Parallax Tilt)
+    (function() {
+        const container = document.querySelector('.revolving-container');
+        if (!container) return;
+
+        // Gracefully disable CSS animation to hand over full control to JS
+        container.style.animation = 'none';
+
+        const wrapper = container.parentElement;
+        wrapper.style.pointerEvents = 'auto'; // allow mouse/touch events
+        wrapper.style.cursor = 'grab';
+
+        let currentRotationY = 0;
+        let dragVelocity = 0;
+        let isDragging = false;
+        let lastX = 0;
+        let autoSpin = true;
+        let tiltX = 0;
+        let tiltY = 0;
+        let targetTiltX = -5; // default tilt
+        let targetTiltY = 0;
+
+        // Auto-spin and rotation loop
+        function animate() {
+            if (autoSpin) {
+                currentRotationY += 0.08; // slow spin
+            } else {
+                currentRotationY += dragVelocity;
+                dragVelocity *= 0.95; // friction
+                if (Math.abs(dragVelocity) < 0.01 && !isDragging) {
+                    autoSpin = true;
+                }
+            }
+
+            // Smoothly interpolate tilt values for buttery parallax
+            tiltX += (targetTiltX - tiltX) * 0.1;
+            tiltY += (targetTiltY - tiltY) * 0.1;
+
+            container.style.transform = `rotateY(${currentRotationY}deg) rotateX(${tiltX}deg) rotateZ(${tiltY}deg)`;
+            requestAnimationFrame(animate);
+        }
+        requestAnimationFrame(animate);
+
+        // Pointer Drag Events
+        wrapper.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            autoSpin = false;
+            dragVelocity = 0;
+            lastX = e.clientX;
+            wrapper.style.cursor = 'grabbing';
+            e.preventDefault();
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            if (!isDragging) return;
+            const deltaX = e.clientX - lastX;
+            lastX = e.clientX;
+            
+            const dragSpeedFactor = 0.35;
+            currentRotationY += deltaX * dragSpeedFactor;
+            dragVelocity = deltaX * dragSpeedFactor;
+        });
+
+        window.addEventListener('pointerup', () => {
+            if (isDragging) {
+                isDragging = false;
+                wrapper.style.cursor = 'grab';
+            }
+        });
+
+        // Mouse Parallax Follow
+        document.addEventListener('mousemove', (e) => {
+            const normX = (e.clientX / window.innerWidth) - 0.5; // -0.5 to 0.5
+            const normY = (e.clientY / window.innerHeight) - 0.5;
+            
+            targetTiltX = -normY * 15 - 5; // tilt vertically
+            targetTiltY = normX * 10;      // tilt horizontally
+        });
+    })();
 </script>
 </body>
 </html>
